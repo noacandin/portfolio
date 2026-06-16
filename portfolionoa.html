@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Noa Candin | Portfolio GEII</title>
+    <meta name="description" content="Portfolio de Noa Candin. Étudiant en BUT GEII et Alternant Superviseur chez ENEDIS. Découvrez mes projets, compétences et mon parcours.">
+    <meta property="og:title" content="Noa Candin | Portfolio">
+    <meta property="og:description" content="Découvrez mon profil d'expert en réseaux électriques et mes projets techniques (DDC, DDF, DDV).">
+    <meta property="og:type" content="website">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <style>
+        /* SCROLLBAR PERSONNALISÉE */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--prof-green); border-radius: 10px; border: 2px solid var(--bg-color); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+        /* VARIABLES PAR DÉFAUT : MODE CLAIR CHIC (ENEDIS BLEU/VERT) & LARGE */
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #0b0f19;
+            --text-muted: #4b5563;
+            
+            /* Couleurs Enedis */
+            --accent-color: #00a4e4; /* Bleu Enedis */
+            --prof-green: #009688; /* Vert Industriel */
+            --prof-green-light: rgba(0, 150, 136, 0.08);
+            
+            --border-color: rgba(15, 23, 42, 0.08);
+            --border-hover: rgba(0, 164, 228, 0.4);
+            --gradient-primary: linear-gradient(135deg, #009688 0%, #00a4e4 100%);
+            --gradient-text: linear-gradient(135deg, #0b0f19 30%, #374151 100%);
+            
+            --shadow-sm: 0 4px 15px -3px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px -5px rgba(0, 164, 228, 0.1);
+            --shadow-lg: 0 30px 60px -10px rgba(0, 150, 136, 0.15);
+            --nav-bg: rgba(244, 247, 246, 0.85);
+            --glow-1: rgba(0, 150, 136, 0.04);
+            --glow-2: rgba(0, 164, 228, 0.03);
+            --input-bg: #ffffff;
+            --card-radius: 30px;
+            --max-width: 1200px;
+        }
+
+        /* MODE SOMBRE LUXE */
+        [data-theme="dark"] {
+            --bg-color: #060911;
+            --card-bg: rgba(13, 18, 30, 0.75);
+            --text-color: #f9fafb;
+            --text-muted: #9ca3af;
+            --accent-color: #38bdf8;
+            --prof-green: #2dd4bf;
+            --prof-green-light: rgba(45, 212, 191, 0.1);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(56, 189, 248, 0.5);
+            --gradient-primary: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 100%);
+            --gradient-text: linear-gradient(135deg, #ffffff 20%, #d1d5db 100%);
+            --nav-bg: rgba(6, 9, 17, 0.85);
+            --input-bg: rgba(17, 24, 39, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color); color: var(--text-color); line-height: 1.7;
+            overflow-x: hidden; position: relative; font-size: 15px;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* ========================================= */
+        /* 🌟 FOND DESIGN : TEXTURE & ORBES ANIMÉES  */
+        /* ========================================= */
+
+        /* Grille technique avec un masque de fondu (fade-out sur les bords) */
+        body::before {
+            content: ""; 
+            position: fixed; 
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            /* Lignes de la grille */
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px; 
+            pointer-events: none; 
+            z-index: 1;
+            /* Le masque crée l'effet vignette fluide */
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* Grille adaptée pour le mode sombre */
+        [data-theme="dark"] body::before {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Orbes lumineuses de base */
+        .glow-orb { 
+            position: fixed; 
+            width: 55vw; height: 55vw; 
+            max-width: 800px; max-height: 800px; 
+            border-radius: 50%; 
+            pointer-events: none; 
+            z-index: 0; 
+            filter: blur(130px); 
+            opacity: 0.8; 
+        }
+
+        /* Orbe 1 (Vert Industriel) avec animation de flottaison */
+        .glow-1 { 
+            top: -15%; right: -10%; 
+            background: var(--glow-1); 
+            animation: float-orb-1 15s ease-in-out infinite; 
+        }
+
+        /* Orbe 2 (Bleu Enedis) avec animation de flottaison inversée */
+        .glow-2 { 
+            bottom: -15%; left: -10%; 
+            background: var(--glow-2); 
+            animation: float-orb-2 18s ease-in-out infinite; 
+        }
+
+        /* Animations des orbes (Mouvement fluide de l'énergie) */
+        @keyframes float-orb-1 {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(3vw, -4vh) scale(1.05); }
+            66% { transform: translate(-2vw, 3vh) scale(0.95); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        @keyframes float-orb-2 {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-4vw, 3vh) scale(1.1); }
+            66% { transform: translate(3vw, -2vh) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        /* ========================================= */
+
+        /* PRELOADER & LOGO */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--bg-color);
+            display: flex; align-items: center; justify-content: center; z-index: 9999;
+            transition: opacity 0.6s ease;
+        }
+        .loader-logo { display: flex; flex-direction: column; align-items: center; gap: 20px; animation: logoZoomAdvance 2s forwards; }
+        .logo-box-premium {
+            position: relative; width: 75px; height: 75px;
+            background: var(--gradient-primary); border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 164, 228, 0.4); z-index: 1;
+        }
+        .nav-logo-premium {
+            position: relative; width: 38px; height: 38px; background: var(--gradient-primary); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 12px rgba(0, 164, 228, 0.3); z-index: 1;
+        }
+        .loader-text { color: var(--text-color); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
+        @keyframes logoZoomAdvance { 0% { transform: scale(0.8); opacity: 0; filter: blur(8px); } 30% { transform: scale(1); opacity: 1; filter: blur(0px); } 75% { transform: scale(1.05); opacity: 1; filter: blur(0px); } 100% { transform: scale(1.2); opacity: 0; filter: blur(12px); } }
+
+        #scroll-dist { position: fixed; top: 0; left: 0; height: 3px; background: var(--gradient-primary); z-index: 1100; width: 0%; box-shadow: 0 0 8px var(--accent-color); }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 40px); max-width: var(--max-width);
+            background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color); padding: 10px 24px; border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; box-shadow: var(--shadow-sm); transition: border-color 0.3s ease;
+        }
+        .navbar:hover { border-color: var(--border-hover); }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-color); }
+        .logo-text-full { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 4px; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 100px; transition: all 0.25s ease; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-color); background: rgba(0, 164, 228, 0.08); }
+        [data-theme="dark"] .nav-links a:hover, [data-theme="dark"] .nav-links a.active { background: rgba(255, 255, 255, 0.08); color: var(--prof-green); }
+        .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .menu-toggle-btn, .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: var(--shadow-sm); transition: all 0.2s ease; }
+        .menu-toggle-btn { display: none; }
+        .theme-toggle-btn:hover, .menu-toggle-btn:hover { border-color: var(--prof-green); color: var(--prof-green); transform: translateY(-2px); }
+
+        .content-wrapper { position: relative; z-index: 10; }
+        .scroll-animate { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .scroll-animate.active { opacity: 1; transform: translateY(0); }
+        
+        main, header { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+        section { scroll-margin-top: 100px; margin-bottom: 100px; position: relative; }
+
+        /* HEADER & TYPING EFFECT */
+        header { padding: 180px 20px 80px 20px; text-align: center; }
+        .badge-header { display: inline-flex; align-items: center; gap: 10px; background: var(--card-bg); color: var(--accent-color); padding: 10px 24px; border-radius: 100px; font-size: 0.85rem; font-weight: 800; margin-bottom: 24px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); text-transform: uppercase; letter-spacing: 1px; }
+        
+        header h1 { 
+            font-size: 1.4rem; font-weight: 700; color: var(--text-muted); 
+            text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        header .sub-name { 
+            font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.04em; 
+            line-height: 1.05; margin-bottom: 24px; font-family: 'Space Grotesk', sans-serif; 
+            background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+        }
+        
+        .typing-container { font-size: 1.2rem; color: var(--text-muted); font-weight: 600; margin-bottom: 30px; height: 30px; }
+        .typing-text { color: var(--prof-green); }
+        .cursor { display: inline-block; width: 3px; height: 1.2em; background-color: var(--prof-green); margin-left: 4px; vertical-align: middle; animation: blink 0.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .tag-container { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .tag { display: inline-flex; align-items: center; gap: 10px; background: var(--card-bg); color: var(--text-color); padding: 12px 24px; border-radius: 100px; font-weight: 700; font-size: 1rem; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: transform 0.3s ease;}
+        .tag:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-color); }
+        .tag.alternance { background: rgba(0, 164, 228, 0.08); color: var(--accent-color); border-color: rgba(0, 164, 228, 0.2); }
+        .pulse-dot { width: 8px; height: 8px; background-color: var(--accent-color); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+        /* TITRES DE SECTIONS */
+        .section-title-main { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--text-color); margin: 90px 0 40px 0; display: flex; align-items: center; gap: 16px; letter-spacing: -1px; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; color: var(--text-color); margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; position: relative; z-index: 5; }
+        h2 i { color: var(--accent-color); font-size: 1.6rem; }
+        .section-title-wrapper { position: relative; margin-bottom: 40px; display: flex; align-items: center; padding-left: 5px; }
+        .section-number { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; font-weight: 800; opacity: 0.04; position: absolute; left: -15px; top: -30px; user-select: none; color: var(--text-color); }
+
+        /* CARTES LAYOUT */
+        .modern-layout { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--card-radius); padding: 40px; box-shadow: var(--shadow-sm); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: all 0.4s ease; }
+        .modern-layout:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); }
+
+        /* BIO & LOGOS PARTENAIRES */
+        .bento-bio-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;}
+        
+        .partner-logos { display: flex; gap: 16px; margin-bottom: 25px; flex-wrap: wrap; }
+        .partner-logo-link { display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 14px; padding: 10px 16px; box-shadow: var(--shadow-sm); transition: all 0.3s ease; height: 55px; }
+        .partner-logo-link:hover { transform: translateY(-4px); border-color: var(--accent-color); box-shadow: 0 10px 25px rgba(0, 164, 228, 0.2); }
+        .partner-logo-link img { max-height: 100%; width: auto; object-fit: contain; }
+
+        .bio-text-area p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+        .bio-text-area strong { color: var(--text-color); }
+        .bio-visual-area { position: relative; border-radius: 24px; overflow: hidden; height: 380px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+        .bio-visual-area img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .bio-visual-area:hover img { transform: scale(1.05); }
+
+        .identity-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+        .strip-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px 20px; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .strip-item:hover { border-color: var(--accent-color); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .strip-item .emoji { font-size: 2.2rem; margin-bottom: 15px; display: block; }
+        .strip-item strong { color: var(--text-color); font-size: 1.1rem; font-weight: 800; display: block; }
+        .strip-item p { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin-top: 6px; }
+
+        /* CURSUS GEII */
+        .cursus-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; }
+        .cursus-side-info h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 15px; line-height: 1.4; font-family: 'Space Grotesk', sans-serif;}
+        .cursus-side-info p { color: var(--text-muted); font-size: 1.05rem; }
+        .options-stack { display: flex; flex-direction: column; gap: 16px; }
+        .stack-row { border: 1px solid var(--border-color); padding: 25px; border-radius: 20px; background: rgba(15, 23, 42, 0.02); display: grid; grid-template-columns: 1fr 4fr; gap: 20px; align-items: center; transition: all 0.3s ease; }
+        [data-theme="dark"] .stack-row { background: rgba(255, 255, 255, 0.02); }
+        .stack-row:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); background: var(--card-bg); }
+        .stack-row .label-opt { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-muted); }
+        .stack-row h4 { font-size: 1.15rem; font-weight: 800; color: var(--text-color); margin-bottom: 4px; }
+        .stack-row p { font-size: 1rem; color: var(--text-muted); }
+
+        .stack-row.prime-eme { border: 2px solid var(--prof-green); background: linear-gradient(135deg, var(--prof-green-light) 0%, transparent 100%); box-shadow: 0 10px 25px -10px var(--prof-green-light); position: relative; transform: scale(1.02); }
+        .stack-row.prime-eme:hover { border-color: var(--prof-green); box-shadow: 0 15px 30px var(--prof-green-light); transform: scale(1.03); }
+        .stack-row.prime-eme .label-opt { color: var(--prof-green); font-size: 1.8rem; }
+        .prime-badge { position: absolute; right: 20px; top: -12px; background: var(--gradient-primary); color: #ffffff; font-size: 0.75rem; font-weight: 800; padding: 4px 16px; border-radius: 100px; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0, 164, 228, 0.3); }
+
+        /* TIMELINE */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; padding-left: 50px; }
+        .timeline::before { content: ''; position: absolute; left: 18px; top: 10px; bottom: 10px; width: 3px; background: var(--gradient-primary); border-radius: 3px; opacity: 0.5; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot { position: absolute; left: -42px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background-color: var(--bg-color); border: 4px solid var(--accent-color); z-index: 2; box-shadow: 0 0 0 4px rgba(0, 164, 228, 0.1); }
+        .timeline-date { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--accent-color); margin-bottom: 6px; letter-spacing: -0.01em; }
+        .timeline-content h3 { font-size: 1.25rem; font-weight: 800; color: var(--text-color); margin-bottom: 8px; }
+        .timeline-content p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+
+        /* GRILLE DE COMPÉTENCES */
+        .skills-dynamic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .skill-box-modern { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 25px; padding: 35px; box-shadow: var(--shadow-sm); transition: all 0.4s ease; }
+        .skill-box-modern:hover { border-color: var(--accent-color); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+        .skill-box-modern h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-color); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif;}
+        .skill-box-modern h3 i { color: var(--accent-color); font-size: 1.5rem;}
+        .skill-box-modern ul { list-style: none; }
+        .skill-box-modern ul li { margin-bottom: 12px; font-size: 1rem; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted); }
+        .skill-box-modern ul li i { color: var(--prof-green); margin-top: 5px; font-size: 0.9rem; }
+        .skill-box-modern ul li strong { color: var(--text-color); font-weight: 700; }
+
+        /* EXPÉRIENCES */
+        .experience-scroller { display: flex; flex-direction: column; gap: 25px; }
+        .job-card-modern { padding: 35px; border-radius: 25px; background: var(--card-bg); border: 1px solid var(--border-color); transition: all 0.4s ease; box-shadow: var(--shadow-sm); }
+        .job-card-modern:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateX(5px); }
+        .job-card-modern.enedis-neon { border-left: 6px solid var(--accent-color); background: linear-gradient(90deg, rgba(0, 164, 228, 0.05) 0%, var(--card-bg) 100%); }
+        .job-card-modern.enedis-neon:hover { border-color: var(--accent-color); box-shadow: var(--shadow-md); }
+        .job-card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-bottom: 15px;}
+        .job-title-block h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-color); font-family: 'Space Grotesk', sans-serif;}
+        .job-meta-line { display: flex; align-items: center; gap: 12px; margin-top: 8px; font-weight: 700; color: var(--accent-color); font-size: 1rem;}
+        .job-tag-date { font-size: 0.9rem; font-weight: 800; color: var(--text-muted); background: var(--bg-color); padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border-color); }
+        .job-card-modern p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* PROJETS (SAÉ) - GRILLE RÉGULIÈRE */
+        .project-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card-interactive {
+            background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 30px;
+            padding: 35px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: all 0.4s ease;
+        }
+        .project-card-interactive::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 0%, var(--prof-green-light) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s ease; z-index: 0; pointer-events: none; }
+        .project-card-interactive:hover { transform: translateY(-8px); border-color: var(--accent-color); box-shadow: 0 20px 40px -10px var(--prof-green-light); }
+        .project-card-interactive:hover::before { opacity: 1; }
+        
+        .project-content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+        .project-card-interactive .proj-icon { font-size: 2.8rem; color: var(--accent-color); margin-bottom: 20px; transition: transform 0.4s ease; }
+        .project-card-interactive:hover .proj-icon { transform: scale(1.1) rotate(5deg); }
+        .project-card-interactive h3 { font-size: 1.5rem; font-weight: 800; color: var(--text-color); margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif; line-height: 1.2;}
+        .project-card-interactive p { font-size: 1rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; flex-grow: 1; }
+        
+        .doc-badges { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;}
+        .doc-badge { background: var(--bg-color); border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .doc-badge i { color: var(--accent-color); }
+
+        .project-card-interactive .action-link-btn { font-size: 0.95rem; font-weight: 800; color: white; background: var(--gradient-primary); padding: 12px 20px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 15px var(--prof-green-light); align-self: flex-start; transition: all 0.3s ease; position: relative; z-index: 1; margin-top: auto;}
+        .project-card-interactive:hover .action-link-btn { transform: scale(1.05); box-shadow: 0 12px 20px rgba(0, 164, 228, 0.3); }
+
+        /* FENÊTRES MODALS TECHNIQUES */
+        .project-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.4s ease; padding: 20px; }
+        .project-modal.open { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); width: 100%; max-width: 900px; max-height: 90vh; border-radius: 30px; padding: 40px; box-shadow: var(--shadow-lg); overflow-y: auto; position: relative; transform: scale(0.95) translateY(20px); transition: all 0.4s ease; }
+        .project-modal.open .modal-content { transform: scale(1) translateY(0); }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; font-size: 1.1rem; }
+        .close-modal:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); transform: rotate(90deg); }
+        
+        .modal-header-tag { display: inline-block; background: var(--prof-green-light); color: var(--prof-green); padding: 6px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; margin-bottom: 16px; text-transform: uppercase;}
+        .modal-content h3 { font-size: 2rem; font-weight: 800; margin-bottom: 25px; font-family: 'Space Grotesk', sans-serif; color: var(--text-color); line-height: 1.2;}
+        
+        .modal-structured-content h4 { font-size: 1.2rem; color: var(--text-color); font-weight: 800; margin-top: 25px; margin-bottom: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 5px; }
+        .modal-structured-content p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 15px;}
+        .modal-structured-content strong { color: var(--text-color); }
+
+        .modal-img-placeholder { width: 100%; height: 350px; background: var(--bg-color); border-radius: 20px; margin-bottom: 30px; border: 1px solid var(--border-color); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px;}
+        .modal-img-placeholder img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px;}
+        
+        /* BLOCS DOCUMENTS DDC DDF DDV DANS LES MODALES */
+        .doc-download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 30px 0; }
+        .doc-download-card { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: all 0.3s ease; text-decoration: none; cursor: pointer; }
+        .doc-download-card:hover { border-color: var(--accent-color); box-shadow: var(--shadow-md); transform: translateY(-3px); background: var(--card-bg);}
+        .doc-download-card h4 { font-size: 1.1rem; font-weight: 800; color: var(--text-color); display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; margin: 0;}
+        .doc-download-card h4 i { color: var(--accent-color); font-size: 1.3rem;}
+        .doc-download-card p { font-size: 0.95rem !important; line-height: 1.5 !important; color: var(--text-muted) !important; flex-grow: 1; margin-bottom: 0 !important; }
+        .btn-download-sm { align-self: flex-start; padding: 10px 20px; font-size: 0.9rem; border-radius: 12px; background: rgba(0, 164, 228, 0.1); color: var(--accent-color); text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease; border: 1px solid rgba(0, 164, 228, 0.2); }
+        .doc-download-card:hover .btn-download-sm { background: var(--accent-color); color: white; }
+        .modal-actions { display: flex; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 25px; flex-wrap: wrap; }
+
+        /* CITATIONS / VALEURS */
+        .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+        .quote-card { background: var(--bg-color); padding: 30px; border-radius: 25px; border: 1px solid var(--border-color); position: relative; }
+        .quote-card i { font-size: 2.5rem; color: var(--prof-green-light); position: absolute; top: 25px; left: 25px; }
+        .quote-card p { font-size: 1.05rem; font-style: italic; color: var(--text-color); position: relative; z-index: 1; line-height: 1.6; margin-bottom: 15px; padding-left: 15px;}
+        .quote-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .quote-author div h4 { font-size: 1rem; color: var(--text-color); margin-bottom: 0;}
+        .quote-author div span { font-size: 0.85rem; color: var(--accent-color); font-weight: 700;}
+
+        /* FORMULAIRE DE CONTACT FONCTIONNEL */
+        .contact-split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: center;}
+        .contact-text-side h3 { font-weight: 800; font-size: 1.8rem; margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif; line-height: 1.2;}
+        .contact-text-side p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 0.9rem; font-weight: 800; color: var(--text-color); text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-group input, .form-group textarea { background-color: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 15px 20px; border-radius: 16px; font-size: 1rem; font-weight: 500; outline: none; transition: all 0.3s ease; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-color); box-shadow: 0 0 0 4px rgba(0, 164, 228, 0.15); }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+
+        /* BOUTONS GLOBALS */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--gradient-primary); color: #fff; padding: 14px 30px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 1rem; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 164, 228, 0.3); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 164, 228, 0.4); }
+        .btn-secondary { background: var(--bg-color); color: var(--text-color); border: 1px solid var(--border-color); box-shadow: none; }
+        .btn-secondary:hover { border-color: var(--accent-color); color: var(--accent-color); background: rgba(0, 164, 228, 0.05); transform: translateY(-3px); box-shadow: var(--shadow-sm);}
+
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 999; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transition: all 0.3s ease; font-size: 1.1rem; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-4px); }
+
+        /* VRAI FOOTER */
+        footer {
+            text-align: center; padding: 40px 20px; margin-top: 60px;
+            border-top: 1px solid var(--border-color); background: var(--bg-color);
+        }
+        footer p { color: var(--text-muted); font-size: 0.95rem; }
+        footer .logo-mark { width: 32px; height: 32px; margin: 0 auto 10px auto; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .navbar { width: calc(100% - 32px); padding: 10px 16px; }
+            .bento-bio-grid { grid-template-columns: 1fr; gap: 30px; }
+            .cursus-wrapper { grid-template-columns: 1fr; }
+            .project-showcase-grid { grid-template-columns: 1fr; }
+            .contact-split { grid-template-columns: 1fr; gap: 40px; }
+            .identity-strip { grid-template-columns: repeat(2, 1fr); }
+            header .sub-name { font-size: 3.5rem; }
+            .quote-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle-btn { display: flex; }
+            .nav-links { position: absolute; top: 75px; left: 0; width: 100%; background: var(--nav-bg); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 24px; flex-direction: column; padding: 20px; gap: 8px; opacity: 0; visibility: hidden; transform: translateY(-16px); transition: all 0.3s ease; box-shadow: var(--shadow-md); }
+            .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
+            .nav-links a { width: 100%; display: block; padding: 12px; border-radius: 12px; font-size: 0.95rem; }
+            main, header { padding: 0 15px; }
+            .modern-layout { padding: 30px; border-radius: 25px; }
+            .timeline { padding-left: 30px; }
+            .timeline::before { left: 8px; }
+            .timeline-dot { left: -26px; width: 18px; height: 18px; border-width: 3px; top: 6px;}
+            .project-card-interactive { padding: 30px; }
+            .modal-content { padding: 30px; }
+            header .sub-name { font-size: 2.8rem; }
+            header h1 { font-size: 1.2rem; }
+            .section-number { font-size: 3rem; top: -20px; left: -5px; }
+        }
+        @media (max-width: 600px) {
+            .form-grid-2 { grid-template-columns: 1fr; }
+            .identity-strip { grid-template-columns: 1fr; }
+            .stack-row { grid-template-columns: 1fr; text-align: center; gap: 12px;}
+            .prime-badge { position: relative; display: inline-block; top: 0; right: 0; margin-bottom: 8px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo">
+            <div class="logo-box-premium">NC</div>
+            <div class="loader-text">Portfolio</div>
+        </div>
+    </div>
+
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+
+    <div class="content-wrapper">
+        <div id="scroll-dist"></div>
+
+        <nav class="navbar reveal active">
+            <a href="#" class="logo-container">
+                <div class="nav-logo-premium">NC</div>
+                <span class="logo-text-full">Noa.Candin</span>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#a-propos">Présentation</a></li>
+                <li><a href="#choix-geii">Mon BUT</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#experience-pro">Expériences</a></li>
+                <li><a href="#projets">Projets (SAÉ)</a></li>
+                <li><a href="#vie-perso">Esprit & Valeurs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" title="Changer de thème" aria-label="Changer de thème">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="menu-toggle-btn" id="menu-toggle" title="Menu" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <header class="reveal active">
+            <div class="badge-header">
+                <i class="fa-solid fa-graduation-cap"></i> IUT DE BORDEAUX • GRADIGNAN
+            </div>
+            
+            <h1>Portfolio de Présentation</h1>
+            <div class="sub-name"><span>Noa Candin</span></div>
+            
+            <div class="typing-container">
+                Je suis <span id="typing-text" class="typing-text"></span><span class="cursor"></span>
+            </div>
+
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto;">Passionné par l'énergie maîtrisée, je me spécialise dans la supervision et le dépannage des réseaux électriques intelligents.</p>
+            <div class="tag-container">
+                <span class="tag alternance">
+                    <span class="pulse-dot"></span>
+                    Alternant Superviseur chez ENEDIS
+                </span>
+            </div>
+        </header>
+
+        <main>
+            <section id="a-propos" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">01</div>
+                    <h2><i class="fa-solid fa-user-gear"></i> Identité & Ambition</h2>
+                </div>
+                <div class="modern-layout bento-bio-grid">
+                    <div class="bio-text-area">
+                        <div class="partner-logos">
+                            <a href="https://www.iut.u-bordeaux.fr/" target="_blank" title="IUT de Bordeaux" class="partner-logo-link">
+                                <img src="logogeii.jpg" alt="Logo IUT de Bordeaux GEII">
+                            </a>
+                            <a href="https://www.enedis.fr/" target="_blank" title="Enedis | Gestionnaire du réseau de distribution d’électricité" class="partner-logo-link">
+                                <img src="logoenedis.jpg" alt="Logo Enedis">
+                            </a>
+                        </div>
+                        
+                        <p>Actuellement en première année de BUT Génie Électrique et Informatique Industrielle (GEII) à l'IUT de Bordeaux sur le campus de Gradignan, je me positionne sur le développement d'une expertise solide et transversale.</p>
+                        <p>Passionné par les architectures de puissance et la distribution de l'énergie, j'ai la chance d'intégrer l'entreprise nationale <strong>ENEDIS</strong> dès septembre. En tant qu'<strong>Alternant Superviseur Exploitation Dépannage</strong>, je serai projeté au centre du contrôle en temps réel, de la gestion des incidents et du dispatching technique sur le réseau.</p>
+                    </div>
+                    
+                    <div class="bio-visual-area">
+                        <img src="noa.jpg" alt="Portrait de Noa Candin" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="identity-strip scroll-animate">
+                    <div class="strip-item">
+                        <span class="emoji">🏒</span>
+                        <div>
+                            <strong>11 Ans de Rink Hockey</strong>
+                            <p>Évolution en Nationale 2</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <span class="emoji">⚡</span>
+                        <div>
+                            <strong>Habilitation Élec</strong>
+                            <p>Certifié B0 / B1 Opérationnel</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <span class="emoji">🚗</span>
+                        <div>
+                            <strong>Permis B</strong>
+                            <p>Totalement Autonome & Véhiculé</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <span class="emoji">📍</span>
+                        <div>
+                            <strong>Gradignan / Cestas</strong>
+                            <p>Gironde (33), Nouvelle-Aquitaine</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="choix-geii" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">02</div>
+                    <h2><i class="fa-solid fa-circle-info"></i> Mon Cursus en BUT GEII</h2>
+                </div>
+                <div class="modern-layout cursus-wrapper">
+                    <div class="cursus-side-info">
+                        <h3>Une formation de pointe ancrée dans l'action</h3>
+                        <p>Le Bachelor Universitaire de Technologie (BUT) GEII croise l'apprentissage de l'électronique complexe et des architectures automatisées avec des mises en situation professionnelles réelles.</p>
+                    </div>
+                    
+                    <div class="options-stack">
+                        <div class="stack-row prime-eme">
+                            <div class="prime-badge">Option Choisie</div>
+                            <div class="label-opt">EME</div>
+                            <div>
+                                <h4>Option Énergie Maîtrisée (Réseaux Électriques)</h4>
+                                <p><strong>Maîtrise complète de la conversion de puissance, des éco-énergies et des architectures Smart Grids.</strong> Un parcours en adéquation totale avec mes futures missions de supervision technique chez ENEDIS.</p>
+                            </div>
+                        </div>
+                        <div class="stack-row">
+                            <div class="label-opt">ESE</div>
+                            <div>
+                                <h4>Option Électronique et Systèmes Embarqués</h4>
+                                <p>Ingénierie des cartes électroniques câblées, microcontrôleurs bas niveau et objets connectés industriels.</p>
+                            </div>
+                        </div>
+                        <div class="stack-row">
+                            <div class="label-opt">AII</div>
+                            <div>
+                                <h4>Option Automatisme et Informatique Industrielle</h4>
+                                <p>Robotique avancée, programmation d'automates programmables (API) et supervision d'usines automatisées.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="parcours" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">03</div>
+                    <h2><i class="fa-solid fa-route"></i> Mon Parcours Académique</h2>
+                </div>
+                <div class="modern-layout">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">2024 - 2027</div>
+                            <div class="timeline-content">
+                                <h3>BUT GEII — Université de Bordeaux</h3>
+                                <p>Spécialisation Énergie Maîtrisée (EME) effectuée en apprentissage. Étude des réseaux HTA/BT, de la gestion de puissance, de la sécurité électrique et de la métrologie industrielle sur le site de Gradignan.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">2021 - 2024</div>
+                            <div class="timeline-content">
+                                <h3>Baccalauréat STI2D (SIN) — Mention Assez Bien</h3>
+                                <p>Lycée Alfred Kastler à Talence. Option Systèmes Numériques et Innovation. Première approche approfondie des architectures réseaux, du traitement logique et de la programmation orientée objet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="competences" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">04</div>
+                    <h2><i class="fa-solid fa-bolt"></i> Expertises & Certifications</h2>
+                </div>
+                <div class="skills-dynamic-grid">
+                    <div class="skill-box-modern">
+                        <h3><i class="fa-solid fa-charging-station"></i> Génie Électrique</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span><strong>Habilitation B0/B1</strong> opérationnelle validée</span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Routage PCB et schématique avancée sous <strong>Proteus</strong></span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Simulation de circuits analogiques sur <strong>LTSpice</strong></span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Câblage industriel d'armoires et de platines d'essais</span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-box-modern">
+                        <h3><i class="fa-solid fa-code"></i> Systèmes & Code</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Développement <strong>C / C++</strong> appliqué aux microcontrôleurs</span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Analyse de données et rapports de mesure sur <strong>Excel</strong></span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Conception séquentielle et combinatoire (Grafcet, GEMMA)</span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Certification de compétences numériques <strong>PIX</strong></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-box-modern">
+                        <h3><i class="fa-solid fa-language"></i> Transversalité</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Exploitation fluide de documentations en <strong>Anglais</strong></span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Esprit méthodique de diagnostic face aux pannes techniques</span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Création de supports de communication pros (Canva)</span></li>
+                            <li><i class="fa-solid fa-chevron-right"></i> <span>Grande rigueur sur le port des EPI et les consignes de sécurité</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <h1 id="vie-pro-anchor" class="section-title-main scroll-animate"><i class="fa-solid fa-briefcase" style="color: var(--accent-color);"></i> Vie Professionnelle</h1>
+
+            <section id="experience-pro" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">05</div>
+                    <h2><i class="fa-solid fa-briefcase"></i> Expériences & Métiers</h2>
+                </div>
+                <div class="experience-scroller">
+                    
+                    <div class="job-card-modern enedis-neon">
+                        <div class="job-card-header">
+                            <div class="job-title-block">
+                                <h3>Alternant Superviseur Exploitation Dépannage</h3>
+                                <div class="job-meta-line">
+                                    <i class="fa-solid fa-bolt"></i> ENEDIS
+                                </div>
+                            </div>
+                            <span class="job-tag-date">Dès Septembre 2025</span>
+                        </div>
+                        <p>Intégration imminente au sein de la cellule de conduite du réseau de distribution d'électricité. Apprentissage intensif lié à la surveillance des lignes HTA/BT, à l'analyse et à la téléconduite lors d'incidents, à l'application rigoureuse des procédures d'accès au réseau et au soutien logistique pour le dispatching des techniciens d'intervention sur le terrain.</p>
+                    </div>
+
+                    <div class="job-card-modern">
+                        <div class="job-card-header">
+                            <div class="job-title-block">
+                                <h3>Employé de Rayon (Job Étudiant)</h3>
+                                <div class="job-meta-line"><span style="font-weight:700; color:var(--text-color);"><i class="fa-solid fa-basket-shopping"></i> Super U</span></div>
+                            </div>
+                            <span class="job-tag-date">En poste</span>
+                        </div>
+                        <p>Planification et gestion autonome des stocks de marchandises, approvisionnement des linéaires, maintien de la conformité esthétique et commerciale du magasin. Ce poste exerce quotidiennement mon endurance, mon rythme de travail et mon efficacité logistique.</p>
+                    </div>
+
+                    <div class="job-card-modern">
+                        <div class="job-card-header">
+                            <div class="job-title-block">
+                                <h3>Agent de Maintenance Logistique (Saisonnier)</h3>
+                                <div class="job-meta-line"><span style="font-weight:700; color:var(--text-color);"><i class="fa-solid fa-broom"></i> Romainville</span></div>
+                            </div>
+                            <span class="job-tag-date">Périodes Estivales</span>
+                        </div>
+                        <p>Remise en état opérationnel d'installations techniques, interventions de maintenance préventive et curative de premier niveau sur des infrastructures d'entreprises. Une expérience terrain qui a solidifié mon autonomie ainsi que mon sens des responsabilités collectives.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="projets" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">06</div>
+                    <h2><i class="fa-solid fa-diagram-project"></i> Réalisations Académiques (SAÉ)</h2>
+                </div>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px;"><strong>Cliquez sur l'un des projets ci-dessous pour ouvrir l'analyse et les dossiers techniques associés.</strong></p>
+                
+                <div class="project-showcase-grid">
+                    
+                    <div class="project-card-interactive" onclick="openModal('modal-rafale')">
+                        <div class="project-content">
+                            <div class="proj-icon"><i class="fa-solid fa-jet-fighter"></i></div>
+                            <h3>Mini Rafale</h3>
+                            <div class="doc-badges">
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDC</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDF</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDV</span>
+                            </div>
+                            <p>Projet d'initiation. Ingénierie de la carte de contrôle "Lumière et Son" d'un aéronef miniature. Analyse des besoins, routage et tests de conformité en binôme.</p>
+                            <div class="action-link-btn">Consulter l'analyse</div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-interactive" onclick="openModal('modal-thermometre')">
+                        <div class="project-content">
+                            <div class="proj-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                            <h3>Thermomètre de Bain</h3>
+                            <div class="doc-badges">
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDC</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDF</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDV</span>
+                            </div>
+                            <p>Conception et réalisation d'un thermomètre de bain électronique pour bébé. Choix des composants et gestion intégrale d'un système électronique client en équipe de 4.</p>
+                            <div class="action-link-btn">Consulter l'analyse</div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-interactive" onclick="openModal('modal-kart')">
+                        <div class="project-content">
+                            <div class="proj-icon"><i class="fa-solid fa-car-battery"></i></div>
+                            <h3>Kart à Hélice Électrique</h3>
+                            <div class="doc-badges">
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDC</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDF</span>
+                                <span class="doc-badge"><i class="fa-solid fa-check"></i> DDV</span>
+                            </div>
+                            <p>Caractérisation énergétique d'un système de propulsion aérodynamique de grande envergure. Dimensionnement de puissance et diagnostic technique en équipe de 8.</p>
+                            <div class="action-link-btn">Consulter l'analyse</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="project-modal modal" id="modal-rafale">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeModal('modal-rafale')" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+                    <span class="modal-header-tag">IUT de Bordeaux • Projet Binôme</span>
+                    <h3>SAÉ : Mini Rafale</h3>
+                    
+                    <div class="modal-img-placeholder">
+                        <img src="rafale.jpg" alt="SAÉ Mini Rafale" loading="lazy">
+                    </div>
+                    
+                    <div class="modal-structured-content" style="margin-bottom: 30px;">
+                        <h4>Contexte & Objectifs</h4>
+                        <p>Ce projet d'initiation a été réalisé en <strong>binôme</strong> (groupe de 2 étudiants). L'objectif était d'appréhender les bases de la conception en réalisant le système électronique "son et lumière" du mini rafale en respectant le cahier des charges client. J'ai participé à l'analyse des besoins, au choix des composants, à la réalisation du système ainsi qu'à la rédaction du dossier de conception.</p>
+                        <p>Cette première expérience permet de mettre en lumière ma capacité à analyser un besoin technique de base, à proposer des solutions adaptées et à justify de manière concrète mes choix de conception.</p>
+
+                        <h4>Ce qui a été apprécié / Moins apprécié</h4>
+                        <p><strong>Ce qui m'a plu :</strong> L'opportunité de travailler sur un projet concret dès le début, de faire de vrais choix techniques, et de comprendre l'utilité primordiale d'un dossier de conception structuré.<br>
+                        <strong>Ce qui m'a moins plu :</strong> Le temps très important qu'il faut consacrer à la rédaction des dossiers et la difficulté initiale à trouver un bon compromis entre la simplicité du montage et la performance du système.</p>
+
+                        <h4>Compétences techniques et transversales acquises</h4>
+                        <p><strong>Bilan technique :</strong> J'ai développé de véritables compétences en analyse de cahier des charges, en conception de systèmes électroniques basiques et en dimensionnement de composants standard.<br>
+                        <strong>Bilan transversal :</strong> J'ai progressé en travail d'équipe (même en binôme, la coordination est clé), en communication et en organisation. J'ai également appris à mieux gérer mon temps et à formuler clairement mes choix techniques.</p>
+
+                        <h4>Travail en équipe & Bilan du projet</h4>
+                        <p>Le travail s'est très bien déroulé grâce à une excellente répartition des tâches entre nous deux. Nos échanges réguliers ont permis de résoudre les problèmes rencontrés et d'avancer de manière efficace.<br>
+                        L'intégration du projet Mini Rafale s'est déroulée sans difficulté majeure. Si c'était à refaire, je procéderais exactement de la même manière, mais en prenant un peu plus de temps lors des phases préparatoires pour éviter de me précipiter.</p>
+                    </div>
+
+                    <div class="doc-download-grid">
+                        <a href="fichiers/SLR_DDC_EQ07 (1).pdf" download class="doc-download-card">
+                            <h4> Dossier De Conception</h4>
+                            <p>Étude préliminaire et choix technologique des composants.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-pdf"></i> DDC (.pdf)</span>
+                        </a>
+                        <a href="fichiers/SLR_LUMIERE_DDF_EQ07.docx" download class="doc-download-card">
+                            <h4> Dossier De Fabrication</h4>
+                            <p>Schéma électrique, nomenclature et plans.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDF (.docx)</span>
+                        </a>
+                        <a href="fichiers/SLR_LUMIERE_DDV_EQ07.docx" download class="doc-download-card">
+                            <h4> Dossier De Vérification</h4>
+                            <p>Compte-rendu d'essais et validation finale.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDV (.docx)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-modal modal" id="modal-thermometre">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeModal('modal-thermometre')" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+                    <span class="modal-header-tag">IUT de Bordeaux • Projet d'Équipe</span>
+                    <h3>SAÉ : Thermomètre de Bain pour bébé</h3>
+                    
+                    <div class="modal-img-placeholder">
+                        <img src="thermometre.jpg" alt="SAÉ Thermomètre de Bain" loading="lazy">
+                    </div>
+                    
+                    <div class="modal-structured-content" style="margin-bottom: 30px;">
+                        <h4>Contexte & Objectifs</h4>
+                        <p>Cette SAÉ a été menée par une équipe de <strong>quatre étudiants</strong>. Le but était de concevoir de A à Z un système de thermomètre électronique destiné à la température du bain des bébés, en respectant un cahier des charges client précis. Mon rôle a couvert l'analyse des besoins, les calculs mathématiques, la soudure et le dimensionnement du prototype.</p>
+
+                        <h4>Ce qui a été apprécié / Moins apprécié</h4>
+                        <p><strong>Ce qui m'a plu :</strong> Devoir concevoir un dispositif médical contraint, manipuler des composants techniques réels et observer le fonctionnement d'un produit que l'on a conceptualisé sur le papier.<br>
+                        <strong>Ce qui m'a moins plu :</strong> L'aspect très exigeant de la rédaction documentaire et l'équilibre complexe à maintenir entre une électronique de précision et la contrainte de taille de l'objet final.</p>
+
+                        <h4>Compétences techniques et transversales acquises</h4>
+                        <p><strong>Bilan technique :</strong> Consolidation de mon expertise en analyse de cahier des charges, conception de sécurité pour des systèmes électroniques grand public et calculs de dimensionnement.<br>
+                        <strong>Bilan transversal :</strong> L'évolution à quatre m'a forcé à adopter une organisation stricte et une communication sans faille. L'explication et la justification des choix techniques à mes camarades ont grandement amélioré mon éloquence professionnelle.</p>
+
+                        <h4>Travail en équipe & Résolution de problèmes</h4>
+                        <p>La répartition des tâches a été un point fort de ce groupe. Cependant, lors de la phase de montage final, <strong>nous avons soudé les LEDs à l'envers, car elles ont été confondues avec des résistances</strong>. Ce dysfonctionnement immédiat nous a obligés à diagnostiquer la panne, à dessouder puis à ressouder l'intégralité des composants à l'endroit.<br>
+                        <strong>Si c'était à refaire :</strong> Nous adopterions la même méthodologie de recherche, mais nous instaurerions un point de contrôle qualité obligatoire avant chaque opération de soudure pour éviter de devoir recommencer.</p>
+                    </div>
+
+                    <div class="doc-download-grid">
+                        <a href="fichiers/TDB_DDC_EQ45 (1).docx" download class="doc-download-card">
+                            <h4> Dossier De Conception</h4>
+                            <p>Calculs et choix des technologies.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDC (.docx)</span>
+                        </a>
+                        <a href="fichiers/TDB_DDF_EQ45.docx" download class="doc-download-card">
+                            <h4> Dossier De Fabrication</h4>
+                            <p>Schéma de câblage et nomenclature.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDF (.docx)</span>
+                        </a>
+                        <a href="fichiers/TDB_DDV_EQ45.docx" download class="doc-download-card">
+                            <h4> Dossier De Vérification</h4>
+                            <p>Rapport final et conformité.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDV (.docx)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-modal modal" id="modal-kart">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeModal('modal-kart')" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+                    <span class="modal-header-tag">IUT de Bordeaux • Projet Majeur</span>
+                    <h3>SAÉ : Kart à Hélice Électrique</h3>
+                    <div class="modal-img-placeholder"><img src="kart.jpg" alt="Projet Kart à Hélice" loading="lazy"></div>
+                    
+                    <div class="modal-structured-content" style="margin-bottom: 30px;">
+                        <h4>Contexte & Objectifs</h4>
+                        <p>Cette réalisation représentait un projet d'envergure, mené par un rassemblement de <strong>huit étudiants</strong>. L'étude technique portait sur la caractérisation énergétique d'un système de propulsion aérodynamique par hélice entraîné par une motorisation électrique de Kart. Cela impliquait la mise en place de chaînes de mesures complexes et la conception du réseau de puissance.</p>
+
+                        <h4>Ce qui a été apprécié / Moins apprécié</h4>
+                        <p><strong>Ce qui m'a plu :</strong> L'échelle très importante du projet. Intervenir sur des motorisations de puissance, déployer des stratégies énergétiques et travailler sur un objet mobile impressionnant a été extrêmement stimulant.<br>
+                        <strong>Ce qui m'a moins plu :</strong> La lourdeur administrative du dossier de conception à cette échelle et la difficulté à coordonner efficacement un groupe de huit personnes sur des tâches hautement techniques.</p>
+
+                        <h4>Compétences techniques et transversales acquises</h4>
+                        <p><strong>Bilan technique :</strong> Maîtrise des analyses de tension/intensité à fort ampérage, traitement des données de rendement moteur, et compréhension avancée des contraintes aérodynamiques et électriques combinées.<br>
+                        <strong>Bilan transversal :</strong> Capacité à segmenter un grand projet en sous-groupes, résilience face à la pression des délais, et développement de mon esprit de dépannage critique en situation d'urgence.</p>
+
+                        <h4>Travail en équipe & Résolution de problèmes</h4>
+                        <p>Organiser huit étudiants a nécessité un planning rigoureux. Le problème majeur est survenu en fin de parcours : <strong>la carte électronique de la kart ne fonctionnait pas</strong>. Pour diagnostiquer le circuit défectueux et réparer la panne logicielle/matérielle, <strong>nous avons dû nous dépêcher et travailler intensivement en dehors des heures de cours</strong> afin de réussir à livrer un projet fonctionnel en temps et en heure.<br>
+                        <strong>Si c'était à refaire :</strong> L'organisation initiale était bonne, mais nous prévoirions un délai de contingence beaucoup plus large pour la phase finale de test et de validation matérielle.</p>
+                    </div>
+
+                    <div class="doc-download-grid">
+                        <a href="fichiers/KAH_DDC_EQ43 (1).docx" download class="doc-download-card">
+                            <h4> Dossier De Conception</h4>
+                            <p>Dimensionnements énergétiques.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDC (.docx)</span>
+                        </a>
+                        <a href="fichiers/KAH_DDF_RCPT (1).docx" download class="doc-download-card">
+                            <h4> Dossier De Fabrication</h4>
+                            <p>Étapes de fabrication et nomenclature.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDF (.docx)</span>
+                        </a>
+                        <a href="fichiers/KAH_DDV (1).docx" download class="doc-download-card">
+                            <h4> Dossier De Vérification</h4>
+                            <p>Bilan énergétique et essais finaux.</p>
+                            <span class="btn-download-sm"><i class="fa-solid fa-file-word"></i> DDV (.docx)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section id="objectifs-futurs" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">07</div>
+                    <h2><i class="fa-solid fa-bullseye"></i> Objectifs & Vision</h2>
+                </div>
+                <div class="modern-layout" style="border-left: 6px solid var(--prof-green); background: linear-gradient(180deg, var(--card-bg) 0%, var(--prof-green-light) 100%);">
+                    <p style="margin-bottom: 20px; color: var(--text-color); opacity: 0.9; font-size: 1.1rem;">Mon parcours actuel combine l’exigence académique du <strong>BUT GEII</strong> et l’immersion pratique de haut niveau offerte par l'alternance.</p>
+                    <p style="margin-bottom: 20px; color: var(--text-color); opacity: 0.9; font-size: 1.1rem;">À court terme, je concentre mes efforts sur la maîtrise de la spécialité <strong>EME (Énergie Maîtrisée)</strong> et la montée en compétences opérationnelles auprès des experts de conduite de réseau.</p>
+                    <p style="font-size: 1.2rem; color: var(--text-color);"><strong>Mon ambition d'avenir :</strong> À l'issue de mes 3 ans de BUT, mon objectif absolu est de <strong>m'engager à long terme et d'être embauché chez ENEDIS</strong>, afin d'accompagner de façon pérenne la transition numérique des réseaux électriques.</p>
+                </div>
+            </section>
+
+            <h1 id="vie-perso-anchor" class="section-title-main scroll-animate"><i class="fa-solid fa-heart" style="color: var(--prof-green);"></i> Esprit, Sport & Valeurs</h1>
+
+            <section id="valeurs-citations" class="scroll-animate">
+                <div class="quote-grid">
+                    <div class="quote-card">
+                        <i class="fa-solid fa-quote-left"></i>
+                        <p>"La rigueur n'est pas une contrainte, c'est ce qui nous permet d'opérer sur des réseaux à haut risque en toute sécurité. Que ce soit sur le terrain ou en laboratoire, je ne laisse rien au hasard."</p>
+                        <div class="quote-author">
+                            <div class="nav-logo-premium" style="width: 32px; height: 32px; font-size: 0.8rem;">NC</div>
+                            <div>
+                                <h4>Vision Sécurité</h4>
+                                <span>Noa Candin</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quote-card">
+                        <i class="fa-solid fa-quote-left" style="color: rgba(0, 164, 228, 0.1);"></i>
+                        <p>"Le sport de haut niveau (N2) et mon rôle d'entraîneur m'ont appris une chose : face à l'imprévu, on ne panique pas. On analyse, on communique, et on agit de façon chirurgicale."</p>
+                        <div class="quote-author">
+                            <div class="nav-logo-premium" style="width: 32px; height: 32px; font-size: 0.8rem; background: var(--accent-color);">NC</div>
+                            <div>
+                                <h4>Esprit Rink Hockey</h4>
+                                <span style="color: var(--accent-color);">11 ans au SAG Cestas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="scroll-animate">
+                <div class="section-title-wrapper">
+                    <div class="section-number">08</div>
+                    <h2><i class="fa-solid fa-paper-plane"></i> Formulaire de Contact</h2>
+                </div>
+                <div class="modern-layout contact-split">
+                    
+                    <div class="contact-text-side">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.8rem; margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif; line-height: 1.2;">Une synergie technique ? <br>Une collaboration ?</h3>
+                            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7;">Ce formulaire est 100% fonctionnel. Envoyez-moi un message et je vous répondrai dans les plus brefs délais.</p>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <a href="mailto:noa.candin@gmail.com" class="btn btn-secondary" style="justify-content: flex-start; padding: 15px 25px;"><i class="fa-solid fa-envelope" style="color: var(--accent-color);"></i> noa.candin@gmail.com</a>
+                            <a href="https://www.linkedin.com/in/noa-candin" target="_blank" class="btn btn-secondary" style="justify-content: flex-start; padding: 15px 25px;"><i class="fa-brands fa-linkedin" style="color: var(--accent-color);"></i> Mon Profil LinkedIn</a>
+                            <a href="fichiers/CV_Noa_Candin.pdf" download class="btn" style="width: 100%; padding: 15px 25px;"><i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV (PDF)</a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" action="https://formsubmit.co/noa.candin@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Nouveau contact depuis le Portfolio !">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="firstname">Prénom</label>
+                                <input type="text" id="firstname" name="Prénom" placeholder="Ex: Jean" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastname">Nom</label>
+                                <input type="text" id="lastname" name="Nom" placeholder="Ex: Dupont" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adresse Électronique</label>
+                            <input type="email" id="email" name="Email" placeholder="Ex: contact@entreprise.fr" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="Message" placeholder="Détaillez votre demande ici..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Transmettre le message <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="logo-mark" style="width: 32px; height: 32px; margin: 0 auto 10px auto;">
+                <div class="logo-letters" style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted);">NC</div>
+            </div>
+            <p>&copy; 2026 Noa Candin. Conçu pour le domaine de l'ingénierie GEII.</p>
+        </footer>
+
+        <button class="back-to-top" id="back-to-top" title="Remonter tout en haut" aria-label="Remonter tout en haut">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script>
+        // 1. PRELOADER EFFECT
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => { 
+                    preloader.style.display = 'none'; 
+                }, 600);
+            }, 1200);
+        }
+
+        // 2. TYPING EFFECT HEADER
+        const typedTextSpan = document.getElementById("typing-text");
+        if(typedTextSpan) {
+            const textArray = ["Étudiant en BUT GEII", "Alternant Superviseur chez ENEDIS", "Joueur de Rink Hockey (N2)"];
+            const typingDelay = 80;
+            const erasingDelay = 40;
+            const newTextDelay = 2000;
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 1000);
+                }
+            }
+
+            if(textArray.length) setTimeout(type, newTextDelay + 250);
+        }
+
+        // 3. PROGRESS BAR & FADE ANIMATIONS
+        function handleScroll() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            
+            let scrolled = height > 0 ? (winScroll / height) * 100 : 0; 
+            const scrollDist = document.getElementById("scroll-dist");
+            if (scrollDist) scrollDist.style.width = scrolled + "%";
+
+            const btnToTop = document.getElementById('back-to-top');
+            if (btnToTop) {
+                if (winScroll > 600) { btnToTop.classList.add('visible'); } 
+                else { btnToTop.classList.remove('visible'); }
+            }
+
+            const reveals = document.querySelectorAll(".scroll-animate");
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 120;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+        handleScroll();
+
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // 4. THEME SWITCHER
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if (themeToggleBtn) {
+            const icon = themeToggleBtn.querySelector('i');
+            themeToggleBtn.addEventListener('click', () => {
+                if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                    document.documentElement.removeAttribute('data-theme');
+                    icon.className = 'fa-solid fa-moon';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    icon.className = 'fa-solid fa-sun';
+                }
+            });
+        }
+
+        // 5. MOBILE NAVBAR
+        const menuToggleBtn = document.getElementById('menu-toggle');
+        const navLinksElement = document.getElementById('nav-links');
+        if (menuToggleBtn && navLinksElement) {
+            const menuIcon = menuToggleBtn.querySelector('i');
+            menuToggleBtn.addEventListener('click', () => {
+                navLinksElement.classList.toggle('open');
+                menuIcon.className = navLinksElement.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+            });
+            document.querySelectorAll('#nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinksElement.classList.remove('open');
+                    menuIcon.className = 'fa-solid fa-bars';
+                });
+            });
+        }
+
+        // 6. MODALS
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // 7. SCROLL SPY
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('#nav-links a');
+        window.addEventListener('scroll', () => {
+            let currentSectionId = "";
+            sections.forEach(section => {
+                if (window.scrollY >= (section.offsetTop - 300)) { currentSectionId = section.id; }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) { link.classList.add('active'); }
+            });
+        });
+    </script>
+</body>
+</html>
